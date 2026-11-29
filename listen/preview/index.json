@@ -103,7 +103,8 @@
     "en": "I'm having a friend over today. . - Who?",
     "zh": "今天我有朋友来家里玩 元-谁啊"
    }
-  ]
+  ],
+  "poster": "a/mf-s01e01-clip05.jpg"
  },
  {
   "group": "A",
@@ -239,7 +240,8 @@
     "en": "No way. - Oh, don't fire it up. What? What?",
     "zh": "——不可能。——哦，别撩起来。什么？什么？"
    }
-  ]
+  ],
+  "poster": "a/mf-s01e01-clip19.jpg"
  },
  {
   "group": "A",
@@ -381,7 +383,8 @@
     "en": "It's like my heart is full for the first time in forever.",
     "zh": "就像我的心好久以来第一次被填满。"
    }
-  ]
+  ],
+  "poster": "a/mf-s01e01-clip27.jpg"
  },
  {
   "group": "B",
@@ -491,7 +494,8 @@
     "eg": "Could I get an oat milk latte?",
     "note": "点单最礼貌的说法，比 I want 自然"
    }
-  ]
+  ],
+  "poster": "b/101.jpg"
  },
  {
   "group": "B",
@@ -608,7 +612,8 @@
     "eg": "I'm afraid the panel needs to move it.",
     "note": "礼貌地说坏消息，比 sorry 更职业"
    }
-  ]
+  ],
+  "poster": "b/102.jpg"
  },
  {
   "group": "B",
@@ -732,6 +737,7 @@
     "eg": "That's fine as long as it doesn't expire.",
     "note": "提出条件，比 if 更口语"
    }
-  ]
+  ],
+  "poster": "b/103.jpg"
  }
 ]

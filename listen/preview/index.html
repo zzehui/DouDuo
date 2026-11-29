@@ -36,7 +36,7 @@ const el=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return
 function fmt(t){return t.toFixed(1)+'s'}
 function card(it){
   const c=el(`<div class="card">
-    <video preload="metadata" playsinline src="${it.video}"></video>
+    <video preload="metadata" playsinline poster="${it.poster||''}" src="${it.video}"></video>
     <div class="row"><div><div class="t">${it.title}</div><div class="s">${it.sub} · ${it.lines.length} 句 · ${Math.round(it.duration)}s</div></div></div>
     <div class="play"><button>播放</button><button data-act="lines" style="background:#222a35;color:#dbe3ee">看字幕</button></div>
     <div class="lines hide"></div>
