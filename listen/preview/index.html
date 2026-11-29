@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>听剧 · 方案 A / B 对比</title>
+<style>
+:root{--bg:#0d1117;--card:#161c24;--line:#232b36;--txt:#e8edf4;--dim:#93a1b3;--amber:#f0aa3c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}.lead{color:var(--dim);font-size:13px;margin:0 0 22px}
+h2{font-size:15px;margin:26px 0 10px;color:var(--amber);letter-spacing:.02em}
+.note{color:var(--dim);font-size:12.5px;margin:-4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card video{width:100%;border-radius:10px;display:block;background:#000}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:10px 0 2px}
+.t{font-weight:600}.s{color:var(--dim);font-size:12.5px}
+.play{margin-top:10px;display:flex;gap:8px}
+button{background:var(--amber);color:#1a1206;border:0;border-radius:9px;padding:9px 16px;font-weight:600;font-size:14px}
+.line{display:flex;gap:10px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.line:hover{background:#1d2530}.line.cur{background:#2a2317}
+.line .en{flex:1}.line .zh{color:var(--dim);font-size:13px}
+.time{color:#6d7b8d;font-size:12px;min-width:34px}
+.hide{display:none}
+.word{border-left:2px solid var(--amber);padding:4px 10px;margin:6px 0;font-size:13.5px}
+.word b{color:var(--amber)}
+.foot{color:#5f6b7a;font-size:12px;margin-top:26px;text-align:center}
+</style></head><body>
+<div class="wrap">
+<h1>听剧 · 方案 A / B 对比</h1>
+<p class="lead">同样走「盲听 → 看字幕」。A 是真人剧切片，B 是脚本生成的对话卡片。听感、节奏、字幕对位，你对比一下。</p>
+<div id="app"></div>
+<p class="foot">豆多 · 内部预览</p>
+</div>
+<script>
+const G={A:{h:'方案 A · 真人剧切片',n:'真人表演、有口型、有环境音；素材来自公开剧集，仅自己用。'},B:{h:'方案 B · 对话卡片（TTS）',n:'卡片画面 + 双人配音；每句可单独重生成，不依赖任何素材版权。'}};
+let data=[];
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
+function fmt(t){return t.toFixed(1)+'s'}
+function card(it){
+  const c=el(`<div class="card">
+    <video preload="metadata" playsinline src="${it.video}"></video>
+    <div class="row"><div><div class="t">${it.title}</div><div class="s">${it.sub} · ${it.lines.length} 句 · ${Math.round(it.duration)}s</div></div></div>
+    <div class="play"><button>播放</button><button data-act="lines" style="background:#222a35;color:#dbe3ee">看字幕</button></div>
+    <div class="lines hide"></div>
+  </div>`);
+  const v=c.querySelector('video'), btn=c.querySelector('button'),
+        lb=c.querySelector('[data-act=lines]'), box=c.querySelector('.lines');
+  const rows=it.lines.map((l,i)=>{
+    const d=el(`<div class="line"><span class="time">${l.s.toFixed(0)}s</span><span class="en">${l.en}</span><span class="zh">${l.zh||''}</span></div>`);
+    d.onclick=()=>{v.currentTime=l.s;v.play();};
+    box.appendChild(d);return d;
+  });
+  let built=false;
+  lb.onclick=()=>{built=!built;box.classList.toggle('hide',!built);lb.textContent=built?'收起字幕':'看字幕';
+    if(built&&it.words&&it.words.length){
+      if(!box.querySelector('.word')){
+        it.words.forEach(w=>box.appendChild(el(`<div class="word"><b>${w.w}</b> ${w.zh} ${w.ipa||''}<br>${w.eg||''}</div>`)));
+      }
+    }};
+  v.ontimeupdate=()=>{const t=v.currentTime;let cur=-1;
+    it.lines.forEach((l,i)=>{if(t>=l.s&&t<l.e)cur=i});
+    rows.forEach((r,i)=>r.classList.toggle('cur',i===cur));};
+  btn.onclick=()=>{if(v.paused){v.play();btn.textContent='暂停'}else{v.pause();btn.textContent='播放'}};
+  v.onended=()=>btn.textContent='播放';
+  return c;
+}
+fetch('index.json').then(r=>r.json()).then(list=>{
+  data=list;const app=document.getElementById('app');
+  ['A','B'].forEach(g=>{
+    app.appendChild(el(`<h2>${G[g].h}</h2>`));
+    app.appendChild(el(`<p class="note">${G[g].n}</p>`));
+    list.filter(x=>x.group===g).forEach(it=>app.appendChild(card(it)));
+  });
+});
+</script></body></html>
